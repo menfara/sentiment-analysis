@@ -7,6 +7,13 @@ plugins {
 group = 'myrzabekov.farkhat'
 version = '1.0-SNAPSHOT'
 
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
 repositories {
     mavenCentral()
 }
@@ -27,9 +34,6 @@ dependencies {
     // Kafka
     implementation 'org.springframework.kafka:spring-kafka'
 
-    // MapStruct
-    implementation 'org.mapstruct:mapstruct:1.6.3'
-    annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
 
     // Lombok
     compileOnly 'org.projectlombok:lombok'
@@ -37,12 +41,25 @@ dependencies {
     testCompileOnly 'org.projectlombok:lombok'
     testAnnotationProcessor 'org.projectlombok:lombok'
 
+
+    // MapStruct
+    implementation 'org.mapstruct:mapstruct:1.6.3'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
+
+
     // Scheduler
     implementation 'org.springframework.boot:spring-boot-starter'
 
     // Testing
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.kafka:spring-kafka-test'
+
+    // H2 DB for tests
+    testRuntimeOnly 'com.h2database:h2'
+
+
+    // Stanford CoreNLP - natural language analysis tools
+    implementation 'edu.stanford.nlp:stanford-corenlp:4.5.10'
 
 
     testImplementation platform('org.junit:junit-bom:5.10.0')
