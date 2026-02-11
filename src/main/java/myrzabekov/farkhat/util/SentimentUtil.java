@@ -2,6 +2,8 @@ package myrzabekov.farkhat.util;
 
 public class SentimentUtil {
 
+  private SentimentUtil() {}
+
   /** Определяет силу тональности по score */
   public static String getSentimentStrength(Double score) {
     if (score == null) return "Неизвестно";

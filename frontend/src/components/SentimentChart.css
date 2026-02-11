@@ -1,0 +1,81 @@
+.sentiment-chart-container {
+    background: var(--color-bg-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    animation: fadeIn var(--transition-base) ease-out;
+}
+
+.chart-wrapper {
+    height: 300px;
+    margin-bottom: var(--spacing-xl);
+}
+
+.chart-no-data {
+    text-align: center;
+    color: var(--color-text-muted);
+    padding: var(--spacing-2xl);
+    font-style: italic;
+}
+
+.chart-legend-custom {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--color-border);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm);
+    background: rgba(148, 163, 184, 0.05);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.legend-item:hover {
+    background: rgba(148, 163, 184, 0.1);
+}
+
+.legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+.legend-color.positive {
+    background: var(--color-positive);
+}
+
+.legend-color.negative {
+    background: var(--color-negative);
+}
+
+.legend-color.neutral {
+    background: var(--color-neutral);
+}
+
+.legend-info {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.legend-label {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+}
+
+.legend-value {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    font-family: 'Courier New', monospace;
+}

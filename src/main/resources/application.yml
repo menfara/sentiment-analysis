@@ -31,3 +31,36 @@ spring:
 flyway:
   enabled: true
   baseline-on-migrate: true
+
+
+gnews:
+  api:
+    key: ${GNEWS_API_KEY:dc95a03594c8a8625d3ef84c3c2c4c76}
+    base-url: https://gnews.io/api/v4
+    default-lang: en
+    default-country: us
+    max-results: 1000
+    daily-limit: 100
+
+sentiment:
+  analyzer:
+    type: stanford
+
+# Scheduler Configuration
+scheduler:
+  news-fetch:
+    enabled: true
+    fixed-delay: 600000      # 10 minutes (in milliseconds)
+    initial-delay: 60000     # 1 minute before first run
+  categorized-fetch:
+    enabled: false           # Disabled to avoid exceeding API limits
+    cron: "0 0 * * * *"
+  cleanup:
+    enabled: true
+    cron: "0 0 2 * * *"
+    retention-days: 90       # Delete news older than 90 days
+
+# CORS Configuration
+cors:
+  allowed-origins: http://localhost:3000,http://localhost:5173,http://localhost:8080,http://localhost:4200
+  max-age: 3600              # Cache preflight requests for 1 hourA

@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
@@ -47,6 +48,7 @@ public class News {
   @Column(name = "published_at")
   private LocalDateTime publishedAt;
 
+  @CreationTimestamp
   @Column(name = "created_At", nullable = false, updatable = false)
   private LocalDateTime createdAt;
 
@@ -57,7 +59,7 @@ public class News {
   @OneToOne(mappedBy = "news", cascade = CascadeType.ALL, orphanRemoval = true)
   private Sentiment sentiment;
 
-  private boolean hasSentimentAnalysis() {
+  public boolean hasSentimentAnalysis() {
     return sentiment != null;
   }
 
